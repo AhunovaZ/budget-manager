@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Дашборд - Budget Manager{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Доходы</h5>
+                <h2 class="card-text">{{ stats.total_income }} ₽</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Расходы</h5>
+                <h2 class="card-text">{{ stats.total_expense }} ₽</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Баланс</h5>
+                <h2 class="card-text">{{ stats.balance }} ₽</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Последние транзакции</h5>
+            </div>
+            <div class="card-body">
+                {% for transaction in recent_transactions %}
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <div>
+                        <strong>{{ transaction.description or 'Без описания' }}</strong>
+                        <br>
+                        <small class="text-muted">{{ transaction.date.strftime('%d.%m.%Y') }}</small>
+                    </div>
+                    <span class="{% if transaction.type == 'income' %}text-success{% else %}text-danger{% endif %}">
+                        {% if transaction.type == 'income' %}+{% else %}-{% endif %}{{ transaction.amount }} ₽
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Расходы по категориям</h5>
+            </div>
+            <div class="card-body">
+                <img src="{{ chart_url }}" alt="Диаграмма расходов" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
